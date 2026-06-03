@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FleetGuard Tracking Company</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #D0161B;
+    --red-dark: #9B0F13;
+    --red-light: #FF2D33;
+    --silver: #C8CBD4;
+    --silver-light: #E8EBF0;
+    --dark: #080B10;
+    --dark-2: #0F1318;
+    --dark-3: #161B22;
+    --dark-4: #1E2530;
+    --text: #E8EBF0;
+    --text-muted: #8B929E;
+    --accent-blue: #1E6FD9;
+    --gold: #C9922A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4rem;
+    height: 72px;
+    background: rgba(8,11,16,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(208,22,27,0.2);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-shield {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, #2a2a2a 0%, #111 100%);
+    border: 1.5px solid var(--red);
+    border-radius: 6px 6px 12px 12px / 6px 6px 16px 16px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .nav-logo-shield::after {
+    content: '';
+    width: 10px; height: 12px;
+    background: var(--red);
+    clip-path: polygon(50% 0%, 100% 30%, 100% 70%, 50% 100%, 0% 70%, 0% 30%);
+  }
+  .nav-logo-text { display: flex; flex-direction: column; line-height: 1; }
+  .nav-logo-main {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 2px; color: var(--text);
+  }
+  .nav-logo-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; letter-spacing: 4px; color: var(--red); text-transform: uppercase;
+  }
+  .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-muted); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--red) !important; color: #fff !important;
+    padding: 8px 22px; border-radius: 3px; font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--red-light) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 4rem 80px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(208,22,27,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 30% 80%, rgba(30,111,217,0.05) 0%, transparent 60%);
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-left { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--red); margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--red); }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 6vw, 88px);
+    line-height: 0.95; letter-spacing: 2px; color: var(--text); margin-bottom: 1.5rem;
+  }
+  .hero-title span { color: var(--red); }
+  .hero-tagline {
+    font-size: 18px; color: var(--text-muted); line-height: 1.7;
+    margin-bottom: 2.5rem; max-width: 500px;
+  }
+  .hero-tagline strong { color: var(--silver); }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--red); color: #fff;
+    padding: 14px 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    border: none; border-radius: 3px; cursor: pointer; text-decoration: none;
+    transition: background 0.2s, transform 0.15s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--red-light); transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--silver); padding: 14px 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    border: 1px solid rgba(200,203,212,0.25); border-radius: 3px;
+    cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--silver); color: var(--text); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem; padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px; color: var(--text); letter-spacing: 1px; line-height: 1;
+  }
+  .stat-num span { color: var(--red); }
+  .stat-label {
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 4px;
+  }
+
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-map-card {
+    background: var(--dark-3);
+    border: 1px solid rgba(208,22,27,0.2);
+    border-radius: 12px; padding: 1.5rem;
+    width: 100%; max-width: 460px;
+  }
+  .map-header {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;
+  }
+  .map-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted);
+  }
+  .map-live {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #22C55E;
+  }
+  .pulse-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #22C55E;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+  }
+  .map-visual {
+    height: 200px; background: var(--dark-4);
+    border-radius: 8px; position: relative; overflow: hidden; margin-bottom: 1rem;
+  }
+  .map-visual svg { width: 100%; height: 100%; }
+  .vehicle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .vehicle-row:last-child { border-bottom: none; }
+  .v-info { display: flex; align-items: center; gap: 10px; }
+  .v-icon {
+    width: 32px; height: 32px; border-radius: 6px;
+    background: var(--dark-4);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .v-icon svg { width: 16px; height: 16px; stroke: var(--text-muted); fill: none; stroke-width: 1.5; }
+  .v-name { font-size: 14px; font-weight: 500; }
+  .v-plate { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; }
+  .v-status {
+    font-size: 11px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; padding: 3px 8px; border-radius: 3px;
+  }
+  .status-moving { background: rgba(34,197,94,0.15); color: #22C55E; }
+  .status-stopped { background: rgba(208,22,27,0.15); color: var(--red-light); }
+  .status-idle { background: rgba(201,146,42,0.15); color: var(--gold); }
+
+  /* SECTION COMMON */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; letter-spacing: 4px; text-transform: uppercase; color: var(--red);
+    display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;
+  }
+  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--red); }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 4vw, 60px); letter-spacing: 2px; line-height: 1; margin-bottom: 1rem;
+  }
+  .section-sub { font-size: 16px; color: var(--text-muted); line-height: 1.7; max-width: 560px; }
+
+  /* SERVICES */
+  .services { background: var(--dark-2); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px; margin-top: 3.5rem;
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(255,255,255,0.05); border-radius: 12px; overflow: hidden;
+  }
+  .service-card {
+    background: var(--dark-2); padding: 2.5rem 2rem;
+    transition: background 0.25s; position: relative;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .service-card:hover { background: var(--dark-3); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 52px; height: 52px;
+    background: rgba(208,22,27,0.1);
+    border: 1px solid rgba(208,22,27,0.25); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .service-icon svg { width: 24px; height: 24px; stroke: var(--red); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--text); margin-bottom: 0.75rem;
+  }
+  .service-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+  /* HOW IT WORKS */
+  .how-it-works { background: var(--dark); }
+  .steps-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    margin-top: 3.5rem; position: relative;
+  }
+  .steps-row::before {
+    content: '';
+    position: absolute; top: 28px; left: 12.5%; right: 12.5%;
+    height: 1px; background: linear-gradient(90deg, var(--red), rgba(208,22,27,0.1) 100%);
+    z-index: 0;
+  }
+  .step { text-align: center; padding: 0 1.5rem; position: relative; z-index: 1; }
+  .step-number {
+    width: 56px; height: 56px; border: 2px solid var(--red); border-radius: 50%;
+    background: var(--dark);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--red);
+    margin: 0 auto 1.5rem;
+  }
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--text); margin-bottom: 0.75rem;
+  }
+  .step-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  /* FEATURES BENTO */
+  .features { background: var(--dark-2); }
+  .bento {
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto;
+    gap: 1.5rem; margin-top: 3.5rem;
+  }
+  .bento-card {
+    background: var(--dark-3); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px; padding: 2rem; transition: border-color 0.2s;
+  }
+  .bento-card:hover { border-color: rgba(208,22,27,0.35); }
+  .bento-card.wide { grid-column: span 2; }
+  .bento-card.full { grid-column: span 3; }
+  .bento-tag {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 1rem;
+  }
+  .bento-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--text); margin-bottom: 0.75rem;
+  }
+  .bento-desc { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+  .bento-visual {
+    margin-top: 1.5rem; height: 80px; background: var(--dark-4); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+    font-family: 'Bebas Neue', sans-serif; font-size: 28px;
+    color: rgba(208,22,27,0.3); letter-spacing: 3px;
+  }
+  .bento-visual span { color: var(--red); }
+
+  /* WHY CHOOSE US */
+  .why-us { background: var(--dark); }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; margin-top: 3rem;
+  }
+  .why-list { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; }
+  .why-item {
+    display: flex; align-items: flex-start; gap: 1rem; padding: 1.5rem;
+    background: var(--dark-3); border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.05); transition: border-color 0.2s;
+  }
+  .why-item:hover { border-color: rgba(208,22,27,0.3); }
+  .why-check {
+    width: 28px; height: 28px; flex-shrink: 0;
+    background: rgba(208,22,27,0.15); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--red); font-size: 14px; font-weight: 700; margin-top: 2px;
+  }
+  .why-item-title { font-weight: 600; font-size: 15px; color: var(--text); margin-bottom: 4px; }
+  .why-item-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .why-showcase {
+    background: var(--dark-3); border: 1px solid rgba(208,22,27,0.2);
+    border-radius: 16px; padding: 2.5rem;
+  }
+  .showcase-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px; letter-spacing: 2px; color: var(--text); margin-bottom: 2rem;
+  }
+  .showcase-title span { color: var(--red); }
+  .metric-row { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .metric { flex: 1; background: var(--dark-4); border-radius: 10px; padding: 1.25rem; text-align: center; }
+  .metric-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; color: var(--text); letter-spacing: 1px; line-height: 1;
+  }
+  .metric-val span { color: var(--red); }
+  .metric-key {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-top: 4px;
+  }
+  .showcase-bar {
+    background: var(--dark-4); border-radius: 8px; padding: 1rem;
+    font-size: 13px; color: var(--text-muted);
+    display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+  }
+  .bar-track {
+    flex: 1; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden;
+  }
+  .bar-fill { height: 100%; background: var(--red); border-radius: 3px; }
+
+  /* CONTACT */
+  .contact { background: var(--dark-2); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start; margin-top: 3.5rem;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem; padding: 1.5rem;
+    background: var(--dark-3); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05);
+  }
+  .contact-icon-box {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: rgba(208,22,27,0.12); border: 1px solid rgba(208,22,27,0.25);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  }
+  .contact-icon-box svg { width: 20px; height: 20px; stroke: var(--red); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .contact-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;
+  }
+  .contact-value { font-size: 15px; font-weight: 500; color: var(--text); }
+  .contact-value a { color: var(--text); text-decoration: none; }
+  .contact-value a:hover { color: var(--red-light); }
+  .wa-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px; background: #128C7E; color: #fff; border-radius: 4px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; transition: background 0.2s; margin-top: 0.5rem;
+  }
+  .wa-btn:hover { background: #0F766E; }
+  .wa-btn svg { width: 20px; height: 20px; fill: #fff; flex-shrink: 0; }
+
+  .contact-form {
+    background: var(--dark-3); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px; padding: 2.5rem;
+  }
+  .form-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text); margin-bottom: 1.5rem;
+  }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-label {
+    display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 8px;
+  }
+  .form-input {
+    width: 100%; padding: 12px 16px; background: var(--dark-4);
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; color: var(--text);
+    font-family: 'Barlow', sans-serif; font-size: 14px; outline: none; transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--red); }
+  .form-input::placeholder { color: var(--text-muted); }
+  select.form-input { cursor: pointer; }
+  select.form-input option { background: var(--dark-3); }
+  textarea.form-input { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    width: 100%; padding: 14px; background: var(--red); color: #fff; border: none;
+    border-radius: 6px; cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s; margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--red-light); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 3rem 4rem 2rem;
+  }
+  .footer-inner {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 2.5rem;
+  }
+  .footer-brand p {
+    font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-top: 1rem; max-width: 260px;
+  }
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--text); margin-bottom: 1.25rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer-col a { font-size: 14px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--text); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 13px; color: var(--text-muted);
+  }
+  .footer-bottom span { color: var(--red); }
+
+  /* TICKER */
+  .ticker { background: var(--red-dark); padding: 10px 0; overflow: hidden; position: relative; }
+  .ticker-track {
+    display: flex; gap: 4rem; animation: ticker 20s linear infinite; width: max-content;
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ticker-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,255,255,0.85); white-space: nowrap;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .ticker-item::before { content: '◆'; font-size: 8px; color: rgba(255,255,255,0.4); }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 100px 1.5rem 60px; gap: 3rem; }
+    .hero-right { display: none; }
+    .steps-row { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .steps-row::before { display: none; }
+    .bento { grid-template-columns: 1fr; }
+    .bento-card.wide, .bento-card.full { grid-column: span 1; }
+    .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .why-showcase { display: none; }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .footer-brand { grid-column: span 2; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-shield"></div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-main">FleetGuard</span>
+      <span class="nav-logo-sub">Tracking Co.</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">GPS &amp; Fleet Management</div>
+    <h1 class="hero-title">Track<br><span>Smarter.</span><br>Drive Safer.</h1>
+    <p class="hero-tagline">Kenya's premier vehicle tracking company. Real-time GPS monitoring for <strong>cars, motorcycles, trucks</strong> and entire fleets — protecting what matters most.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get a Free Quote</a>
+      <a href="#services" class="btn-ghost">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">500<span>+</span></div>
+        <div class="stat-label">Vehicles Tracked</div>
+      </div>
+      <div>
+        <div class="stat-num">24<span>/7</span></div>
+        <div class="stat-label">Live Monitoring</div>
+      </div>
+      <div>
+        <div class="stat-num">99<span>%</span></div>
+        <div class="stat-label">Uptime Guaranteed</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-map-card">
+      <div class="map-header">
+        <span class="map-title">Live Fleet View</span>
+        <span class="map-live"><span class="pulse-dot"></span>Live</span>
+      </div>
+      <div class="map-visual">
+        <svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="420" height="200" fill="none"/>
+          <rect width="420" height="200" fill="url(#grid)"/>
+          <path d="M 0 100 Q 100 90 200 100 Q 300 110 420 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="10"/>
+          <path d="M 0 100 Q 100 90 200 100 Q 300 110 420 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="10 5"/>
+          <path d="M 150 0 Q 160 60 150 100 Q 140 160 150 200" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/>
+          <g>
+            <circle cx="120" cy="100" r="14" fill="rgba(208,22,27,0.15)" stroke="#D0161B" stroke-width="1.5"/>
+            <circle cx="120" cy="100" r="6" fill="#D0161B"/>
+            <circle cx="120" cy="100" r="20" fill="none" stroke="rgba(208,22,27,0.2)" stroke-width="1">
+              <animate attributeName="r" from="8" to="22" dur="2s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" from="0.6" to="0" dur="2s" repeatCount="indefinite"/>
+            </circle>
+          </g>
+          <g>
+            <circle cx="260" cy="95" r="14" fill="rgba(34,197,94,0.15)" stroke="#22C55E" stroke-width="1.5"/>
+            <circle cx="260" cy="95" r="6" fill="#22C55E"/>
+          </g>
+          <g>
+            <circle cx="330" cy="105" r="14" fill="rgba(201,146,42,0.15)" stroke="#C9922A" stroke-width="1.5"/>
+            <circle cx="330" cy="105" r="6" fill="#C9922A"/>
+          </g>
+          <rect x="8" y="8" width="90" height="22" rx="4" fill="rgba(208,22,27,0.8)"/>
+          <text x="53" y="23" fill="white" text-anchor="middle" font-family="monospace" font-size="10" letter-spacing="1">NAIROBI, KE</text>
+        </svg>
+      </div>
+      <div class="vehicle-row">
+        <div class="v-info">
+          <div class="v-icon">
+            <svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v9a2 2 0 0 1-2 2h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+          </div>
+          <div>
+            <div class="v-name">Toyota Prado</div>
+            <div class="v-plate">KDA 123A</div>
+          </div>
+        </div>
+        <span class="v-status status-moving">Moving</span>
+      </div>
+      <div class="vehicle-row">
+        <div class="v-info">
+          <div class="v-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L8 7H3l3 5-4 5h5l5 5 5-5h5l-4-5 3-5h-5z"/></svg>
+          </div>
+          <div>
+            <div class="v-name">Delivery Bike</div>
+            <div class="v-plate">KMCO 45B</div>
+          </div>
+        </div>
+        <span class="v-status status-idle">Idle</span>
+      </div>
+      <div class="vehicle-row">
+        <div class="v-info">
+          <div class="v-icon">
+            <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div>
+            <div class="v-name">Cargo Truck</div>
+            <div class="v-plate">KBZ 789C</div>
+          </div>
+        </div>
+        <span class="v-status status-moving">Moving</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Real-Time GPS Tracking</span>
+    <span class="ticker-item">24/7 Fleet Monitoring</span>
+    <span class="ticker-item">Instant Theft Alerts</span>
+    <span class="ticker-item">Route History Playback</span>
+    <span class="ticker-item">Engine Cut-Off Remote Control</span>
+    <span class="ticker-item">Geo-Fencing Zones</span>
+    <span class="ticker-item">Serving All Kenya</span>
+    <span class="ticker-item">Real-Time GPS Tracking</span>
+    <span class="ticker-item">24/7 Fleet Monitoring</span>
+    <span class="ticker-item">Instant Theft Alerts</span>
+    <span class="ticker-item">Route History Playback</span>
+    <span class="ticker-item">Engine Cut-Off Remote Control</span>
+    <span class="ticker-item">Geo-Fencing Zones</span>
+    <span class="ticker-item">Serving All Kenya</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What We Track</div>
+  <h2 class="section-title">Our Tracking Services</h2>
+  <p class="section-sub">Comprehensive GPS solutions tailored for every type of vehicle and fleet operation across Kenya.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v9a2 2 0 0 1-2 2h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+      </div>
+      <div class="service-name">Personal Vehicles</div>
+      <p class="service-desc">Protect your private car with real-time location monitoring, theft alerts, and remote immobilization. Peace of mind, always.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <div class="service-name">Motorcycles &amp; Boda Boda</div>
+      <p class="service-desc">Compact trackers designed for motorbikes. Monitor delivery riders, track mileage, and prevent theft with instant SMS alerts.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <div class="service-name">Trucks &amp; Commercial</div>
+      <p class="service-desc">End-to-end cargo visibility for freight and logistics. Know where your truck is at every moment of the journey.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="service-name">PSV &amp; Matatus</div>
+      <p class="service-desc">Passenger safety tracking for public service vehicles. Monitor speed, routes, and driver behavior in real time.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="service-name">Heavy Machinery</div>
+      <p class="service-desc">Track excavators, generators, and construction equipment. Geo-fence job sites and receive alerts for unauthorized movement.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      </div>
+      <div class="service-name">Fleet Management</div>
+      <p class="service-desc">Full-suite dashboard for businesses managing multiple vehicles. Reports, analytics, driver scoring, and more — all in one platform.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how-it-works">
+  <div class="section-label">Simple Setup</div>
+  <h2 class="section-title">How It Works</h2>
+  <p class="section-sub">Up and running in under an hour. No technical knowledge required.</p>
+  <div class="steps-row">
+    <div class="step">
+      <div class="step-number">01</div>
+      <div class="step-title">Contact Us</div>
+      <p class="step-desc">Call or WhatsApp us to discuss your tracking needs and get a competitive quote tailored to your vehicle type and budget.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">02</div>
+      <div class="step-title">Device Installation</div>
+      <p class="step-desc">Our certified technicians install the GPS tracker discreetly in your vehicle — typically completed in under 45 minutes.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">03</div>
+      <div class="step-title">Platform Access</div>
+      <p class="step-desc">Get instant access to your online tracking dashboard and mobile app. View live location, speed, and vehicle status instantly.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">04</div>
+      <div class="step-title">Track &amp; Protect</div>
+      <p class="step-desc">Receive real-time alerts, replay route history, set geo-fences, and remotely immobilize your vehicle if needed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-label">Platform Capabilities</div>
+  <h2 class="section-title">Powerful Features</h2>
+  <p class="section-sub">Everything you need to keep your vehicles and assets protected and performing.</p>
+  <div class="bento">
+    <div class="bento-card wide">
+      <div class="bento-tag">Core Feature</div>
+      <div class="bento-title">Real-Time GPS Tracking</div>
+      <p class="bento-desc">Live location updates every 10 seconds. See your vehicle's exact position, speed, direction, and status on an interactive map — from anywhere in the world.</p>
+      <div class="bento-visual"><span>LIVE</span> · KE · <span>4G</span></div>
+    </div>
+    <div class="bento-card">
+      <div class="bento-tag">Security</div>
+      <div class="bento-title">Remote Engine Cut-Off</div>
+      <p class="bento-desc">Immobilize your vehicle remotely via SMS or app if it's stolen or driven without authorization.</p>
+    </div>
+    <div class="bento-card">
+      <div class="bento-tag">Alerts</div>
+      <div class="bento-title">Instant SMS &amp; App Alerts</div>
+      <p class="bento-desc">Theft detection, speeding, geo-fence exit, ignition on/off — instant notifications delivered to your phone.</p>
+    </div>
+    <div class="bento-card">
+      <div class="bento-tag">History</div>
+      <div class="bento-title">Route Playback</div>
+      <p class="bento-desc">Replay the complete journey history of any vehicle. Where it went, how fast, how long it stopped — full accountability.</p>
+    </div>
+    <div class="bento-card wide">
+      <div class="bento-tag">Zone Control</div>
+      <div class="bento-title">Geo-Fencing</div>
+      <p class="bento-desc">Draw virtual boundaries on the map. Get alerted the moment your vehicle enters or exits any defined zone — perfect for job sites, city limits, or restricted areas.</p>
+      <div class="bento-visual"><span>ZONE BREACH ALERT</span></div>
+    </div>
+    <div class="bento-card">
+      <div class="bento-tag">Analytics</div>
+      <div class="bento-title">Fleet Reports &amp; Analytics</div>
+      <p class="bento-desc">Fuel consumption, mileage, idling time, driver behavior scoring — detailed reports for smarter fleet decisions.</p>
+    </div>
+    <div class="bento-card">
+      <div class="bento-tag">Support</div>
+      <div class="bento-title">24/7 Customer Support</div>
+      <p class="bento-desc">Our Nairobi-based team is available around the clock via phone, WhatsApp, or email whenever you need us.</p>
+    </div>
+    <div class="bento-card">
+      <div class="bento-tag">Compatibility</div>
+      <div class="bento-title">Mobile &amp; Web Access</div>
+      <p class="bento-desc">Track your vehicles on any device — Android, iPhone, tablet, or desktop browser. No extra hardware needed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-us">
+  <div class="section-label">Our Edge</div>
+  <h2 class="section-title">Why FleetGuard?</h2>
+  <div class="why-grid">
+    <ul class="why-list">
+      <li class="why-item">
+        <div class="why-check">&#10003;</div>
+        <div>
+          <div class="why-item-title">Kenya-Based, Kenya-Focused</div>
+          <p class="why-item-desc">We understand local roads, networks, and challenges. Our team is based in Nairobi with nationwide installation coverage.</p>
+        </div>
+      </li>
+      <li class="why-item">
+        <div class="why-check">&#10003;</div>
+        <div>
+          <div class="why-item-title">Affordable, Transparent Pricing</div>
+          <p class="why-item-desc">No hidden charges. Competitive device and subscription rates with flexible plans for individuals, SMEs, and large fleets.</p>
+        </div>
+      </li>
+      <li class="why-item">
+        <div class="why-check">&#10003;</div>
+        <div>
+          <div class="why-item-title">Reliable 4G Network Coverage</div>
+          <p class="why-item-desc">Our trackers use Kenya's best mobile networks ensuring consistent, accurate positioning even in remote areas.</p>
+        </div>
+      </li>
+      <li class="why-item">
+        <div class="why-check">&#10003;</div>
+        <div>
+          <div class="why-item-title">Fast Professional Installation</div>
+          <p class="why-item-desc">Certified technicians handle all installations quickly and discreetly. We come to you — at your home, office, or garage.</p>
+        </div>
+      </li>
+    </ul>
+    <div class="why-showcase">
+      <div class="showcase-title">Fleet <span>Health</span> Dashboard</div>
+      <div class="metric-row">
+        <div class="metric">
+          <div class="metric-val">97<span>%</span></div>
+          <div class="metric-key">On-Route</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">02</div>
+          <div class="metric-key">Alerts Today</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">0</div>
+          <div class="metric-key">Offline Units</div>
+        </div>
+      </div>
+      <div class="showcase-bar">
+        <span style="min-width:100px;font-size:12px;">GPS Signal</span>
+        <div class="bar-track"><div class="bar-fill" style="width:96%"></div></div>
+        <span style="min-width:30px;text-align:right">96%</span>
+      </div>
+      <div class="showcase-bar">
+        <span style="min-width:100px;font-size:12px;">Fleet Active</span>
+        <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+        <span style="min-width:30px;text-align:right">88%</span>
+      </div>
+      <div class="showcase-bar">
+        <span style="min-width:100px;font-size:12px;">On Schedule</span>
+        <div class="bar-track"><div class="bar-fill" style="width:74%"></div></div>
+        <span style="min-width:30px;text-align:right">74%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Contact Us</h2>
+  <p class="section-sub">Ready to protect your vehicle or fleet? Reach out and we'll set you up fast.</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon-box">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l.91-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">Phone / WhatsApp</div>
+          <div class="contact-value">
+            <a href="tel:+254731523524">+254 731 523 524</a><br>
+            <a href="tel:+254769558659">+254 769 558 659</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-box">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">
+            <a href="mailto:fleetguardtracking@gmail.com">fleetguardtracking@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-box">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">Service Area</div>
+          <div class="contact-value">Nairobi &amp; Nationwide, Kenya</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-box">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">Operating Hours</div>
+          <div class="contact-value">Mon – Sat: 7:00 AM – 8:00 PM<br>Emergency: 24/7</div>
+        </div>
+      </div>
+      <a href="https://wa.me/254731523524" class="wa-btn">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        WhatsApp Us Now
+      </a>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-title">Request a Quote</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" placeholder="John Kamau">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-input" placeholder="+254 7XX XXX XXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Vehicle Type</label>
+        <select class="form-input">
+          <option value="">Select vehicle type...</option>
+          <option>Personal Car / SUV</option>
+          <option>Motorcycle / Boda Boda</option>
+          <option>Truck / Lorry</option>
+          <option>Matatu / PSV</option>
+          <option>Bus</option>
+          <option>Construction Machinery</option>
+          <option>Multiple Vehicles (Fleet)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Number of Vehicles</label>
+        <input type="number" class="form-input" placeholder="e.g. 3" min="1">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message (Optional)</label>
+        <textarea class="form-input" placeholder="Tell us more about your tracking needs..."></textarea>
+      </div>
+      <button class="form-submit" onclick="this.textContent='Request Sent — We\'ll Contact You Soon'">Send Request</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="text-decoration:none;">
+        <div class="nav-logo-shield"></div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-main">FleetGuard</span>
+          <span class="nav-logo-sub">Tracking Co.</span>
+        </div>
+      </a>
+      <p>Kenya's trusted GPS vehicle tracking company. Protecting your cars, bikes, trucks and fleets with cutting-edge real-time technology.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Personal Vehicles</a></li>
+        <li><a href="#services">Motorcycles</a></li>
+        <li><a href="#services">Trucks &amp; Cargo</a></li>
+        <li><a href="#services">PSV &amp; Matatus</a></li>
+        <li><a href="#services">Fleet Management</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Features</h4>
+      <ul>
+        <li><a href="#features">Live GPS Tracking</a></li>
+        <li><a href="#features">Geo-Fencing</a></li>
+        <li><a href="#features">Route Playback</a></li>
+        <li><a href="#features">SMS Alerts</a></li>
+        <li><a href="#features">Remote Cut-Off</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+254731523524">+254 731 523 524</a></li>
+        <li><a href="tel:+254769558659">+254 769 558 659</a></li>
+        <li><a href="mailto:fleetguardtracking@gmail.com">fleetguardtracking@gmail.com</a></li>
+        <li><a href="https://wa.me/254731523524">WhatsApp Chat</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 FleetGuard Tracking Company. All rights reserved.</span>
+    <span>Nairobi, <span>Kenya</span></span>
+  </div>
+</footer>
+
+</body>
+</html>
